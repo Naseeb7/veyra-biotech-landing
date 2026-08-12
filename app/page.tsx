@@ -1,4 +1,5 @@
 import { Capabilities } from "@/components/Capabilities";
+import { FinalCta } from "@/components/FinalCta";
 import { Innovation } from "@/components/Innovation";
 import { Hero } from "@/components/Hero";
 import { Impact } from "@/components/Impact";
@@ -17,6 +18,7 @@ export default function Home() {
       <Research />
       <Capabilities />
       <Impact />
+      <FinalCta />
     </main>
   );
 }
