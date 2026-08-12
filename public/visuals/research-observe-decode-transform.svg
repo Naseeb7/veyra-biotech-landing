@@ -1,0 +1,114 @@
+<svg width="900" height="500" viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="line" x1="90" y1="250" x2="810" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8C78D" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#A8C78D" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#A8C78D" stop-opacity=".72"/>
+    </linearGradient>
+    <radialGradient id="focus" cx="50%" cy="50%" r="50%">
+      <stop stop-color="#A8C78D" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#A8C78D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- OBSERVE: scattered biological signals -->
+  <g fill="#A8C78D">
+    <circle cx="72" cy="238" r="4" fill-opacity=".42"/>
+    <circle cx="112" cy="184" r="2.5" fill-opacity=".58"/>
+    <circle cx="139" cy="292" r="5" fill-opacity=".3"/>
+    <circle cx="177" cy="222" r="2" fill-opacity=".68"/>
+    <circle cx="201" cy="332" r="3.5" fill-opacity=".38"/>
+    <circle cx="228" cy="157" r="3" fill-opacity=".28"/>
+    <circle cx="244" cy="270" r="2" fill-opacity=".5"/>
+  </g>
+
+  <path
+    d="M58 250C112 224 143 266 194 241C218 229 234 208 261 202"
+    stroke="#F1F0E9"
+    stroke-opacity=".13"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <!-- DECODE: signals begin forming relationships -->
+  <g stroke="#A8C78D" stroke-opacity=".34" stroke-width="1.5">
+    <path d="M302 229C333 199 366 194 397 218"/>
+    <path d="M306 286C337 311 372 308 401 279"/>
+    <path d="M346 185C365 231 365 269 345 314"/>
+    <path d="M397 218C421 247 422 268 401 279"/>
+  </g>
+
+  <g fill="#A8C78D">
+    <circle cx="302" cy="229" r="4" fill-opacity=".55"/>
+    <circle cx="346" cy="185" r="3" fill-opacity=".45"/>
+    <circle cx="397" cy="218" r="5" fill-opacity=".65"/>
+    <circle cx="401" cy="279" r="4" fill-opacity=".55"/>
+    <circle cx="345" cy="314" r="3" fill-opacity=".4"/>
+  </g>
+
+  <circle cx="365" cy="248" r="76" fill="url(#focus)"/>
+
+  <!-- TRANSFORM: ordered biological structure -->
+  <path
+    d="M548 250
+       C548 193 593 149 650 149
+       C707 149 752 193 752 250
+       C752 307 707 351 650 351
+       C593 351 548 307 548 250Z"
+    stroke="url(#line)"
+    stroke-width="2"
+  />
+
+  <path
+    d="M586 250
+       C586 214 615 185 651 185
+       C686 185 714 214 714 250
+       C714 286 686 315 651 315
+       C615 315 586 286 586 250Z"
+    stroke="#A8C78D"
+    stroke-opacity=".34"
+    stroke-width="1.5"
+  />
+
+  <path
+    d="M620 250
+       C620 231 634 216 651 216
+       C668 216 682 231 682 250
+       C682 269 668 284 651 284
+       C634 284 620 269 620 250Z"
+    fill="#A8C78D"
+    fill-opacity=".08"
+    stroke="#F1F0E9"
+    stroke-opacity=".18"
+    stroke-width="1"
+  />
+
+  <!-- Fine internal organization -->
+  <g stroke="#A8C78D" stroke-opacity=".28" stroke-width="1">
+    <path d="M651 185V149"/>
+    <path d="M651 315V351"/>
+    <path d="M586 250H548"/>
+    <path d="M714 250H752"/>
+    <path d="M605 204L580 179"/>
+    <path d="M697 296L722 321"/>
+  </g>
+
+  <circle cx="651" cy="250" r="5" fill="#A8C78D" fill-opacity=".7"/>
+
+  <!-- Subtle continuity between stages -->
+  <path
+    d="M244 270C268 268 278 250 302 229"
+    stroke="#A8C78D"
+    stroke-opacity=".2"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M401 279C454 296 495 289 548 250"
+    stroke="#A8C78D"
+    stroke-opacity=".26"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+</svg>
