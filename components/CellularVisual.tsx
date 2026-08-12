@@ -58,8 +58,7 @@ export function CellularVisual() {
 
   return (
     <div
-      className="pointer-events-none relative aspect-square w-[min(100%,820px)] max-w-[820px] sm:max-w-[560px] md:max-w-[620px] lg:max-w-[700px] xl:max-w-[760px] 2xl:max-w-[820px]"
-      style={{ perspective: "1400px" }}
+      className="pointer-events-none relative aspect-square w-full max-w-3xl perspective-distant"
       aria-hidden="true"
     >
       <motion.div
@@ -96,32 +95,32 @@ export function CellularVisual() {
         >
           <defs>
             <radialGradient id="cell-body" cx="35%" cy="28%" r="76%">
-              <stop offset="0" stopColor="#e7f3d3" stopOpacity="0.72" />
-              <stop offset="0.22" stopColor="#c5dfa8" stopOpacity="0.58" />
-              <stop offset="0.55" stopColor="#a8c78d" stopOpacity="0.3" />
-              <stop offset="0.82" stopColor="#a8c78d" stopOpacity="0.12" />
-              <stop offset="1" stopColor="#a8c78d" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-foreground)" stopOpacity="0.72" />
+              <stop offset="0.22" stopColor="var(--color-accent)" stopOpacity="0.58" />
+              <stop offset="0.55" stopColor="var(--color-accent)" stopOpacity="0.3" />
+              <stop offset="0.82" stopColor="var(--color-accent)" stopOpacity="0.12" />
+              <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="cell-depth" cx="45%" cy="38%" r="65%">
-              <stop offset="0" stopColor="#d8ebbe" stopOpacity="0.34" />
-              <stop offset="0.5" stopColor="#a8c78d" stopOpacity="0.16" />
-              <stop offset="1" stopColor="#0b0c0b" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-accent)" stopOpacity="0.34" />
+              <stop offset="0.5" stopColor="var(--color-accent)" stopOpacity="0.16" />
+              <stop offset="1" stopColor="var(--color-background)" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="cell-nucleus" cx="32%" cy="28%" r="75%">
-              <stop offset="0" stopColor="#f0f7e7" stopOpacity="0.76" />
-              <stop offset="0.3" stopColor="#cfe4b1" stopOpacity="0.52" />
-              <stop offset="0.7" stopColor="#a8c78d" stopOpacity="0.2" />
-              <stop offset="1" stopColor="#a8c78d" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-foreground)" stopOpacity="0.76" />
+              <stop offset="0.3" stopColor="var(--color-accent)" stopOpacity="0.52" />
+              <stop offset="0.7" stopColor="var(--color-accent)" stopOpacity="0.2" />
+              <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
             </radialGradient>
 
             <linearGradient id="membrane" x1="110" y1="110" x2="690" y2="690">
-              <stop offset="0" stopColor="#f0f7e7" stopOpacity="0.7" />
-              <stop offset="0.25" stopColor="#cfe4b1" stopOpacity="0.28" />
-              <stop offset="0.55" stopColor="#a8c78d" stopOpacity="0.08" />
-              <stop offset="0.82" stopColor="#a8c78d" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#dcebc9" stopOpacity="0.16" />
+              <stop offset="0" stopColor="var(--color-foreground)" stopOpacity="0.7" />
+              <stop offset="0.25" stopColor="var(--color-accent)" stopOpacity="0.28" />
+              <stop offset="0.55" stopColor="var(--color-accent)" stopOpacity="0.08" />
+              <stop offset="0.82" stopColor="var(--color-accent)" stopOpacity="0.4" />
+              <stop offset="1" stopColor="var(--color-foreground)" stopOpacity="0.16" />
             </linearGradient>
 
             <filter
@@ -155,7 +154,7 @@ export function CellularVisual() {
 
           <path
             d="M405 88C494 82 580 115 640 171C700 228 728 309 716 388C704 476 662 558 597 621C531 684 445 716 357 704C269 692 184 652 132 585C83 521 70 435 88 354C107 274 155 201 225 147C276 108 340 92 405 88Z"
-            fill="#a8c78d"
+            fill="var(--color-accent)"
             fillOpacity="0.08"
             filter="url(#large-glow)"
           />
@@ -171,7 +170,7 @@ export function CellularVisual() {
             d="M391 102C466 94 546 116 605 165C661 211 689 281 685 355C680 434 643 509 584 568C526 627 447 657 368 649C287 641 211 606 166 545C122 485 111 409 128 338C146 265 191 203 252 157C294 126 343 108 391 102Z"
             fill="url(#cell-depth)"
             fillOpacity="0.65"
-            stroke="#dcebc9"
+            stroke="var(--color-foreground)"
             strokeOpacity="0.1"
             strokeWidth="1.5"
           />
@@ -185,7 +184,7 @@ export function CellularVisual() {
           >
             <path
               d="M190 341C238 291 292 278 338 304C366 320 366 353 338 374C300 402 246 397 204 371"
-              stroke="#dcebc9"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.2"
               strokeWidth="7"
               strokeLinecap="round"
@@ -193,7 +192,7 @@ export function CellularVisual() {
 
             <path
               d="M466 166C513 191 542 228 533 267C526 297 496 314 466 298"
-              stroke="#eef6df"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.16"
               strokeWidth="7"
               strokeLinecap="round"
@@ -201,7 +200,7 @@ export function CellularVisual() {
 
             <path
               d="M492 516C544 476 596 475 620 510C640 540 621 571 580 581C536 592 502 570 492 538"
-              stroke="#dcebc9"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.17"
               strokeWidth="8"
               strokeLinecap="round"
@@ -209,7 +208,7 @@ export function CellularVisual() {
 
             <path
               d="M247 535C278 501 322 491 351 513C372 529 369 558 343 574C310 594 269 580 247 554"
-              stroke="#dcebc9"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.13"
               strokeWidth="6"
               strokeLinecap="round"
@@ -220,7 +219,7 @@ export function CellularVisual() {
               cy="394"
               rx="205"
               ry="180"
-              fill="#a8c78d"
+              fill="var(--color-accent)"
               fillOpacity="0.1"
               filter="url(#soft-glow)"
             />
@@ -236,14 +235,14 @@ export function CellularVisual() {
                 d="M469 246C530 264 563 316 552 378C542 435 505 478 451 492C393 507 332 483 307 434C282 385 299 323 342 283C376 251 424 232 469 246Z"
                 fill="url(#cell-nucleus)"
                 fillOpacity="0.68"
-                stroke="#e8f2da"
+                stroke="var(--color-foreground)"
                 strokeOpacity="0.2"
                 strokeWidth="2"
               />
 
               <path
                 d="M443 292C480 303 499 329 494 359C490 388 466 408 436 410C405 412 377 393 372 365C367 336 386 307 412 296C423 291 432 289 443 292Z"
-                fill="#eff7e5"
+                fill="var(--color-foreground)"
                 fillOpacity="0.1"
                 filter="url(#soft-glow)"
               />
@@ -253,13 +252,13 @@ export function CellularVisual() {
                 cy="337"
                 rx="35"
                 ry="25"
-                fill="#f2f8ea"
+                fill="var(--color-foreground)"
                 fillOpacity="0.22"
                 filter="url(#tiny-glow)"
               />
             </motion.g>
 
-            <g fill="#e8f2da">
+            <g fill="var(--color-foreground)">
               <ellipse
                 cx="236"
                 cy="258"
@@ -298,28 +297,28 @@ export function CellularVisual() {
           <g clipPath="url(#cell-shape)">
             <path
               d="M118 327C157 203 274 112 393 92"
-              stroke="#f2f8ea"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.32"
               strokeWidth="5"
               strokeLinecap="round"
             />
             <path
               d="M575 650C652 590 698 511 712 421"
-              stroke="#dcebc9"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.16"
               strokeWidth="6"
               strokeLinecap="round"
             />
             <path
               d="M97 474C92 421 99 377 116 337"
-              stroke="#eef6df"
+              stroke="var(--color-foreground)"
               strokeOpacity="0.12"
               strokeWidth="3"
               strokeLinecap="round"
             />
           </g>
 
-          <g fill="#a8c78d">
+          <g fill="var(--color-accent)">
             <circle cx="113" cy="304" r="5" fillOpacity="0.45" />
             <circle cx="683" cy="278" r="4" fillOpacity="0.32" />
             <circle cx="641" cy="638" r="5" fillOpacity="0.3" />

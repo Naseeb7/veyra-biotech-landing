@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Veyra — Codex Implementation Guide
 
 > **READ-ONCE RULE:** Read `DECISIONS.md` and this file completely before implementation. Internalize both as the project's rulebook for the duration of the task. Do not repeatedly reread them during routine implementation. Revisit them only when a decision is ambiguous, conflicts with implementation reality, or a meaningful design/architectural change is being considered.
@@ -565,3 +567,37 @@ solution.
 **Do not add technology for technology's sake.**
 
 The finished website should demonstrate that the developer knows not only how to build impressive interfaces, but also **when not to over-engineer them.**
+
+---
+
+## 26. Tailwind-First Styling Architecture & Rule
+
+Veyra uses a Tailwind-first styling architecture.
+
+Use standard Tailwind utilities whenever they reasonably express the intended design.
+
+Do not create component-specific design tokens in `@theme`.
+
+`@theme` is reserved for genuinely global semantic values only:
+
+- background
+- foreground
+- muted
+- accent
+- border
+- font configuration
+
+Do not move component-specific values into `@theme` merely to avoid arbitrary Tailwind values.
+
+Do not introduce custom spacing, sizing, typography, breakpoint, motion, radius, perspective, or component-specific tokens into `@theme`.
+
+Prefer simple Tailwind utilities such as:
+`max-w-2xl`, `w-4/5`, `gap-8`, `gap-12`, `px-6`, `py-10`, `text-7xl`, `leading-none`, `tracking-tight`, `rounded-sm`.
+
+Avoid `clamp()`, `min()`, `max()`, and `calc()` when a simpler Tailwind utility produces an acceptable result.
+
+Arbitrary Tailwind values are allowed when genuinely necessary for the visual design. Do not replace a correct visual value simply for the sake of eliminating arbitrary values.
+
+Visual fidelity takes priority over styling-system purity.
+
+Never change an existing visual value during a code-architecture cleanup unless explicitly instructed.

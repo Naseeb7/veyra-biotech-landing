@@ -1,42 +1,38 @@
 import { CellularVisual } from "@/components/CellularVisual";
 
 const focus =
-  "focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-4";
-
-const transition =
-  "transition-[color,background-color,border-color,transform] duration-[var(--motion-standard)] ease-[var(--motion-ease)]";
+  "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
+const transition = "transition duration-200 ease-out";
 
 export function Hero() {
   return (
     <section
-      className="flex min-h-[calc(100svh-8rem)] items-center gap-[clamp(2rem,7vw,8rem)] py-10 max-[1200px]:gap-[clamp(2rem,5vw,5rem)] max-[900px]:min-h-[calc(100svh-7rem)] max-[900px]:gap-12 max-[900px]:py-12 max-[640px]:block max-[640px]:min-h-0 max-[640px]:py-16 max-[640px]:pb-8"
+      className="flex min-h-screen items-center gap-16 py-10 pb-12 max-lg:gap-12 max-lg:py-12 max-md:block max-md:min-h-0 max-md:py-16 max-md:pb-8"
       aria-labelledby="hero-title"
     >
-      <div className="relative z-1 flex w-[min(56%,52rem)] flex-col justify-center pb-12 max-[900px]:w-[60%] max-[640px]:w-full max-[640px]:pb-0">
+      <div className="relative z-10 flex w-7/12 flex-col justify-center pb-12 max-lg:w-3/5 max-md:w-full max-md:pb-0">
         <h1
           id="hero-title"
-          className="m-0 max-w-[9.5ch] text-[clamp(4.25rem,9.5vw,10.5rem)] font-[450] leading-[0.88] tracking-[-0.09em] text-(--color-paper) text-balance max-[640px]:max-w-[8.5ch] max-[640px]:text-[clamp(3.7rem,15.5vw,6rem)] max-[640px]:leading-[0.9]"
+          className="m-0 max-w-4xl text-8xl font-medium leading-none tracking-tight text-foreground text-balance max-md:max-w-xl max-md:text-6xl"
         >
           Engineering life
-          <span className="block text-(--color-muted)">
-            at its smallest scale.
-          </span>
+          <span className="block text-muted">at its smallest scale.</span>
         </h1>
 
-        <div className="mt-[clamp(3rem,7vw,6rem)] flex items-end gap-[clamp(2rem,5vw,6rem)] pl-[clamp(0rem,8vw,9rem)] max-[900px]:mt-14 max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-8 max-[900px]:pl-0 max-[640px]:mt-12">
-          <p className="m-0 max-w-92 text-[clamp(1rem,1.35vw,1.2rem)] leading-[1.6] text-(--color-muted) max-[640px]:max-w-84">
+        <div className="mt-16 flex items-end gap-16 pl-24 max-lg:mt-14 max-lg:flex-col max-lg:items-start max-lg:gap-8 max-lg:pl-0 max-md:mt-12">
+          <p className="m-0 max-w-sm text-lg leading-relaxed text-muted max-md:max-w-xs">
             Veyra investigates the living systems beneath the visible — bringing
             cellular research, precision therapeutics, and biological discovery
             into sharper focus.
           </p>
 
           <div
-            className="flex flex-none flex-col gap-2.5 max-[900px]:flex-row max-[640px]:w-full max-[640px]:flex-col"
+            className="flex flex-none flex-col gap-3 max-lg:flex-row max-md:w-full max-md:flex-col"
             aria-label="Hero actions"
           >
             <a
               href="#research"
-              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-transparent bg-accent px-4 py-3 text-[0.75rem] text-(--color-ink) no-underline hover:-translate-y-0.5 hover:bg-(--color-paper) ${transition} ${focus} max-[640px]:w-full`}
+              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-transparent bg-accent px-4 py-3 text-xs text-background no-underline hover:-translate-y-0.5 hover:bg-foreground ${transition} ${focus} max-md:w-full`}
             >
               Explore our research
               <span aria-hidden="true">↗</span>
@@ -44,7 +40,7 @@ export function Hero() {
 
             <a
               href="#approach"
-              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-(--color-line) px-4 py-3 text-[0.75rem] text-(--color-muted) no-underline hover:border-(--color-muted) hover:text-(--color-paper) ${transition} ${focus} max-[640px]:w-full`}
+              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-border px-4 py-3 text-xs text-muted no-underline hover:border-muted hover:text-foreground ${transition} ${focus} max-md:w-full`}
             >
               Our approach
               <span aria-hidden="true">↓</span>
@@ -54,7 +50,7 @@ export function Hero() {
       </div>
 
       <div
-        className="relative flex min-w-0 flex-1 items-start justify-center "
+        className="relative flex min-w-0 flex-1 items-start justify-center"
         aria-label="Abstract biological cell"
       >
         <CellularVisual />
