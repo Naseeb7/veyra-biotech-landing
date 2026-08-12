@@ -25,7 +25,6 @@ export function Hero() {
 
           <div
             className="flex flex-none flex-col gap-3 max-lg:flex-row max-md:w-full max-md:flex-col"
-            aria-label="Hero actions"
           >
             <Button
               href="#research"
@@ -50,7 +49,6 @@ export function Hero() {
 
       <div
         className="relative flex min-w-0 flex-1 items-start justify-center max-[1100px]:w-full max-[1100px]:max-w-3xl"
-        aria-label="Abstract biological cell"
       >
         <CellularVisual />
       </div>
