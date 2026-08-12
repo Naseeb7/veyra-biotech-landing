@@ -1,3 +1,4 @@
+import { Innovation } from "@/components/Innovation";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 
@@ -9,6 +10,7 @@ export default function Home() {
     >
       <Navbar />
       <Hero />
+      <Innovation />
     </main>
   );
 }
