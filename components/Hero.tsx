@@ -13,7 +13,7 @@ export function Hero() {
       <div className="relative z-10 flex w-7/12 flex-col justify-center pb-12 max-lg:w-3/5 max-md:w-full max-md:pb-0">
         <h1
           id="hero-title"
-          className="m-0 max-w-4xl text-8xl font-medium leading-none tracking-tight text-foreground text-balance max-md:max-w-xl max-md:text-6xl"
+          className="m-0 max-w-5xl text-6xl font-medium leading-none tracking-tighter text-foreground text-balance md:text-7xl lg:text-8xl xl:text-9xl"
         >
           Engineering life
           <span className="block text-muted">at its smallest scale.</span>
