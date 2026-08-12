@@ -22,7 +22,7 @@ export function Research() {
   return (
     <section
       id="research"
-      className="border-t border-border py-24 md:py-32 lg:py-40"
+      className="border-t border-border py-16 md:py-32 lg:py-40"
       aria-labelledby="research-title"
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
@@ -44,8 +44,8 @@ export function Research() {
         </div>
       </div>
 
-      <div className="mt-24 flex items-center gap-12 lg:mt-32 lg:gap-20">
-        <ol className="m-0 w-[40%] max-w-md list-none p-0">
+      <div className="mt-24 flex items-center gap-12 max-[1100px]:flex-col max-[1100px]:items-stretch max-[1100px]:gap-12 lg:mt-32 lg:gap-20">
+        <ol className="m-0 w-[40%] max-w-md list-none p-0 max-[1100px]:w-full">
           {stages.map((stage, index) => (
             <li
               key={stage.number}
@@ -75,13 +75,13 @@ export function Research() {
           ))}
         </ol>
 
-        <div className="flex flex-1 justify-end" aria-hidden="true">
+        <div className="flex flex-1 justify-end max-[1100px]:w-full" aria-hidden="true">
           <Image
             src="/visuals/research-observe-decode-transform.svg"
             alt=""
             width={900}
             height={500}
-            className="h-auto w-full"
+            className="h-auto w-full max-[1100px]:max-w-2xl"
           />
         </div>
       </div>

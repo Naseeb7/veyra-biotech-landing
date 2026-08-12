@@ -2,7 +2,7 @@ export function Innovation() {
   return (
     <section
       id="approach"
-      className="border-t border-border py-24 md:py-32 lg:py-40"
+      className="border-t border-border py-16 md:py-32 lg:py-40"
       aria-labelledby="innovation-title"
     >
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -35,15 +35,21 @@ export function Innovation() {
           </p>
 
           <div className="mt-16 border-t border-accent pt-6 md:mt-24 md:pt-8">
-            <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-3xl font-medium leading-none tracking-tight md:text-5xl">
+            <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-3xl font-medium leading-none tracking-tight max-md:flex-col max-md:items-start max-md:gap-3 md:text-5xl">
               <span className="text-foreground">Observe</span>
+
               <span className="text-accent" aria-hidden="true">
-                →
+                <span className="max-md:hidden">→</span>
+                <span className="hidden max-md:inline">↓</span>
               </span>
+
               <span className="text-muted">Decode</span>
+
               <span className="text-accent" aria-hidden="true">
-                →
+                <span className="max-md:hidden">→</span>
+                <span className="hidden max-md:inline">↓</span>
               </span>
+
               <span className="text-muted">Transform</span>
             </p>
           </div>

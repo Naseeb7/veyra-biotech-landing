@@ -23,7 +23,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="border-t border-border py-24 md:py-32 lg:py-40"
+      className="border-t border-border py-16 md:py-32 lg:py-40"
       aria-labelledby="capabilities-title"
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">

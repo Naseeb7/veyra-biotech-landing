@@ -2,7 +2,7 @@ export function Impact() {
   return (
     <section
       id="impact"
-      className="border-t border-border py-24 md:py-32"
+      className="border-t border-border py-16 md:py-32"
       aria-labelledby="impact-title"
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">

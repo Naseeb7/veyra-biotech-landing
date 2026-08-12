@@ -4,7 +4,7 @@ export function FinalCta() {
   return (
     <section
       id="final-cta"
-      className="border-t border-border py-32 md:py-40 lg:py-48"
+      className="border-t border-border py-20 md:py-40 lg:py-48"
       aria-labelledby="final-cta-title"
     >
       <div className="flex flex-col gap-16 lg:flex-row lg:items-center lg:gap-20">

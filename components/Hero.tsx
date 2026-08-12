@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/Button";
 export function Hero() {
   return (
     <section
-      className="flex min-h-screen items-center gap-16 py-10 pb-12 max-lg:gap-12 max-lg:py-12 max-md:block max-md:min-h-0 max-md:py-16 max-md:pb-8"
+      className="flex min-h-screen items-center gap-16 py-10 pb-12 max-[1100px]:flex-col max-[1100px]:gap-12 max-[1100px]:py-12 max-md:min-h-0 max-md:py-16 max-md:pb-8"
       aria-labelledby="hero-title"
     >
-      <div className="relative z-10 flex w-7/12 flex-col justify-center pb-12 max-lg:w-3/5 max-md:w-full max-md:pb-0">
+      <div className="relative z-10 flex w-7/12 flex-col justify-center pb-12 max-[1100px]:w-full max-[1100px]:pb-0">
         <h1
           id="hero-title"
           className="m-0 max-w-5xl text-6xl font-medium leading-none tracking-tighter text-foreground text-balance md:text-7xl lg:text-8xl xl:text-9xl"
@@ -49,7 +49,7 @@ export function Hero() {
       </div>
 
       <div
-        className="relative flex min-w-0 flex-1 items-start justify-center"
+        className="relative flex min-w-0 flex-1 items-start justify-center max-[1100px]:w-full max-[1100px]:max-w-3xl"
         aria-label="Abstract biological cell"
       >
         <CellularVisual />
