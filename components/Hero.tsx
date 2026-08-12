@@ -1,8 +1,5 @@
 import { CellularVisual } from "@/components/CellularVisual";
-
-const focus =
-  "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
-const transition = "transition duration-200 ease-out";
+import { Button } from "@/components/ui/Button";
 
 export function Hero() {
   return (
@@ -30,21 +27,23 @@ export function Hero() {
             className="flex flex-none flex-col gap-3 max-lg:flex-row max-md:w-full max-md:flex-col"
             aria-label="Hero actions"
           >
-            <a
+            <Button
               href="#research"
-              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-transparent bg-accent px-4 py-3 text-xs text-background no-underline hover:-translate-y-0.5 hover:bg-foreground ${transition} ${focus} max-md:w-full`}
+              className="max-md:w-full"
+              variant="primary"
             >
               Explore our research
               <span aria-hidden="true">↗</span>
-            </a>
+            </Button>
 
-            <a
+            <Button
               href="#approach"
-              className={`inline-flex min-h-12 items-center justify-between gap-8 whitespace-nowrap rounded-sm border border-border px-4 py-3 text-xs text-muted no-underline hover:border-muted hover:text-foreground ${transition} ${focus} max-md:w-full`}
+              className="max-md:w-full"
+              variant="secondary"
             >
               Our approach
               <span aria-hidden="true">↓</span>
-            </a>
+            </Button>
           </div>
         </div>
       </div>

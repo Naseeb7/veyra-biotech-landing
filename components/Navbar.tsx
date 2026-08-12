@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/Button";
 
 const navigation = [
   { label: "Research", href: "#research" },
   { label: "Our approach", href: "#approach" },
 ];
 
-const transition = "transition duration-200 ease-out";
 const focus =
   "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
 
@@ -43,13 +43,14 @@ export function Navbar() {
           ))}
         </div>
 
-        <a
-          className={`inline-flex min-h-11 items-center justify-between gap-4 rounded-sm border border-border px-3 py-2 pl-4 text-xs text-foreground no-underline hover:border-accent hover:text-accent max-lg:hidden ${transition} ${focus}`}
+        <Button
           href="#research"
+          className="min-h-11 px-3 py-2 pl-4 max-lg:hidden"
+          variant="nav"
         >
           <span>Explore research</span>
           <span aria-hidden="true">↗</span>
-        </a>
+        </Button>
 
         <button
           className={`hidden h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-sm border border-border bg-transparent text-foreground max-lg:flex ${focus}`}
@@ -79,14 +80,15 @@ export function Navbar() {
             <span aria-hidden="true">↗</span>
           </a>
         ))}
-        <a
-          className={`mt-3 inline-flex min-h-13 items-center justify-between gap-4 rounded-sm border border-border px-4 py-3 text-xs text-foreground no-underline hover:border-accent hover:text-accent ${transition} ${focus}`}
+        <Button
           href="#research"
+          className="mt-3 min-h-13 px-4 py-3"
+          variant="nav"
           onClick={() => setMenuOpen(false)}
         >
           Explore our research
           <span aria-hidden="true">↗</span>
-        </a>
+        </Button>
       </div>
     </header>
   );
