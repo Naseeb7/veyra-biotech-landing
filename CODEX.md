@@ -601,3 +601,11 @@ Arbitrary Tailwind values are allowed when genuinely necessary for the visual de
 Visual fidelity takes priority over styling-system purity.
 
 Never change an existing visual value during a code-architecture cleanup unless explicitly instructed.
+
+## 27. Layout System Rule
+
+Use CSS Grid when elements require explicit two-dimensional alignment or multiple column relationships.
+
+Use Flexbox when elements are primarily arranged along one axis.
+
+Do not default to 12-column Grid for editorial layouts simply because it is available. Choose the simplest layout system that naturally represents the composition.
