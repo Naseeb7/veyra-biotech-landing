@@ -1,12 +1,9 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import type { PointerEvent as ReactPointerEvent } from "react";
-import { useRef } from "react";
+import { useEffect } from "react";
 
 export function CellularVisual() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
 
@@ -22,59 +19,51 @@ export function CellularVisual() {
     mass: 0.8,
   });
 
-  const rotateY = useTransform(springX, [-1, 1], [-9, 9]);
-  const rotateX = useTransform(springY, [-1, 1], [7, -7]);
+  const rotateY = useTransform(springX, [-1, 1], [-7, 7]);
+  const rotateX = useTransform(springY, [-1, 1], [5, -5]);
+  const cellX = useTransform(springX, [-1, 1], [-8, 8]);
+  const cellY = useTransform(springY, [-1, 1], [-6, 6]);
 
-  const cellX = useTransform(springX, [-1, 1], [-12, 12]);
-  const cellY = useTransform(springY, [-1, 1], [-9, 9]);
+  const innerX = useTransform(springX, [-1, 1], [-14, 14]);
+  const innerY = useTransform(springY, [-1, 1], [-10, 10]);
 
-  const innerX = useTransform(springX, [-1, 1], [-20, 20]);
-  const innerY = useTransform(springY, [-1, 1], [-14, 14]);
+  const nucleusX = useTransform(springX, [-1, 1], [-42, 42]);
+  const nucleusY = useTransform(springY, [-1, 1], [-28, 28]);
 
-  const nucleusX = useTransform(springX, [-1, 1], [-30, 30]);
-  const nucleusY = useTransform(springY, [-1, 1], [-20, 20]);
+  useEffect(() => {
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
 
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse") return;
+      pointerX.set((event.clientX / window.innerWidth) * 2 - 1);
+      pointerY.set((event.clientY / window.innerHeight) * 2 - 1);
+    };
 
-    const bounds = containerRef.current?.getBoundingClientRect();
+    const reset = () => {
+      pointerX.set(0);
+      pointerY.set(0);
+    };
 
-    if (!bounds) return;
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
+    window.addEventListener("blur", reset);
+    window.addEventListener("mouseleave", reset);
 
-    const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-
-    const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
-
-    pointerX.set(Math.max(-1, Math.min(1, x)));
-    pointerY.set(Math.max(-1, Math.min(1, y)));
-  };
-
-  const handlePointerLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("blur", reset);
+      window.removeEventListener("mouseleave", reset);
+    };
+  }, [pointerX, pointerY]);
 
   return (
     <div
-      ref={containerRef}
-      className="pointer-events-auto absolute inset-0 flex items-center justify-center overflow-visible"
+      className="pointer-events-none relative aspect-square w-[min(100%,820px)] max-w-[820px] sm:max-w-[560px] md:max-w-[620px] lg:max-w-[700px] xl:max-w-[760px] 2xl:max-w-[820px]"
       style={{ perspective: "1400px" }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
       aria-hidden="true"
     >
       <motion.div
-        className="
-  relative
-  aspect-square
-  w-[min(100%,820px)]
-  max-w-[820px]
-  sm:max-w-[560px]
-  md:max-w-[620px]
-  lg:max-w-[700px]
-  xl:max-w-[760px]
-  2xl:max-w-[820px]
-"
+        className="relative h-full w-full"
         style={{
           rotateX,
           rotateY,
@@ -106,7 +95,6 @@ export function CellularVisual() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            {/* Main cellular body */}
             <radialGradient id="cell-body" cx="35%" cy="28%" r="76%">
               <stop offset="0" stopColor="#e7f3d3" stopOpacity="0.72" />
               <stop offset="0.22" stopColor="#c5dfa8" stopOpacity="0.58" />
@@ -115,14 +103,12 @@ export function CellularVisual() {
               <stop offset="1" stopColor="#a8c78d" stopOpacity="0" />
             </radialGradient>
 
-            {/* Deep internal volume */}
             <radialGradient id="cell-depth" cx="45%" cy="38%" r="65%">
               <stop offset="0" stopColor="#d8ebbe" stopOpacity="0.34" />
               <stop offset="0.5" stopColor="#a8c78d" stopOpacity="0.16" />
               <stop offset="1" stopColor="#0b0c0b" stopOpacity="0" />
             </radialGradient>
 
-            {/* Nucleus */}
             <radialGradient id="cell-nucleus" cx="32%" cy="28%" r="75%">
               <stop offset="0" stopColor="#f0f7e7" stopOpacity="0.76" />
               <stop offset="0.3" stopColor="#cfe4b1" stopOpacity="0.52" />
@@ -167,7 +153,6 @@ export function CellularVisual() {
             </clipPath>
           </defs>
 
-          {/* Ambient halo */}
           <path
             d="M405 88C494 82 580 115 640 171C700 228 728 309 716 388C704 476 662 558 597 621C531 684 445 716 357 704C269 692 184 652 132 585C83 521 70 435 88 354C107 274 155 201 225 147C276 108 340 92 405 88Z"
             fill="#a8c78d"
@@ -175,7 +160,6 @@ export function CellularVisual() {
             filter="url(#large-glow)"
           />
 
-          {/* Outer membrane */}
           <path
             d="M405 58C493 53 588 86 653 148C716 208 749 298 738 386C727 478 682 572 611 641C539 711 443 744 349 730C254 716 165 672 110 600C57 531 43 438 63 350C84 260 137 177 213 119C268 77 335 61 405 58Z"
             fill="url(#cell-body)"
@@ -183,7 +167,6 @@ export function CellularVisual() {
             strokeWidth="2.5"
           />
 
-          {/* Glass-like inner membrane */}
           <path
             d="M391 102C466 94 546 116 605 165C661 211 689 281 685 355C680 434 643 509 584 568C526 627 447 657 368 649C287 641 211 606 166 545C122 485 111 409 128 338C146 265 191 203 252 157C294 126 343 108 391 102Z"
             fill="url(#cell-depth)"
@@ -193,7 +176,6 @@ export function CellularVisual() {
             strokeWidth="1.5"
           />
 
-          {/* Internal volume / parallax layer */}
           <motion.g
             style={{
               x: innerX,
@@ -201,7 +183,6 @@ export function CellularVisual() {
               transformOrigin: "400px 400px",
             }}
           >
-            {/* Organic internal folds */}
             <path
               d="M190 341C238 291 292 278 338 304C366 320 366 353 338 374C300 402 246 397 204 371"
               stroke="#dcebc9"
@@ -234,7 +215,6 @@ export function CellularVisual() {
               strokeLinecap="round"
             />
 
-            {/* Soft internal glow */}
             <ellipse
               cx="410"
               cy="394"
@@ -245,7 +225,6 @@ export function CellularVisual() {
               filter="url(#soft-glow)"
             />
 
-            {/* Offset nucleus */}
             <motion.g
               style={{
                 x: nucleusX,
@@ -280,7 +259,6 @@ export function CellularVisual() {
               />
             </motion.g>
 
-            {/* Small biological bodies */}
             <g fill="#e8f2da">
               <ellipse
                 cx="236"
@@ -317,7 +295,6 @@ export function CellularVisual() {
             </g>
           </motion.g>
 
-          {/* Membrane light sweep */}
           <g clipPath="url(#cell-shape)">
             <path
               d="M118 327C157 203 274 112 393 92"
@@ -326,7 +303,6 @@ export function CellularVisual() {
               strokeWidth="5"
               strokeLinecap="round"
             />
-
             <path
               d="M575 650C652 590 698 511 712 421"
               stroke="#dcebc9"
@@ -334,7 +310,6 @@ export function CellularVisual() {
               strokeWidth="6"
               strokeLinecap="round"
             />
-
             <path
               d="M97 474C92 421 99 377 116 337"
               stroke="#eef6df"
@@ -344,7 +319,6 @@ export function CellularVisual() {
             />
           </g>
 
-          {/* A few floating biological particles */}
           <g fill="#a8c78d">
             <circle cx="113" cy="304" r="5" fillOpacity="0.45" />
             <circle cx="683" cy="278" r="4" fillOpacity="0.32" />
