@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 
 const stages = [
   {
@@ -19,13 +22,21 @@ const stages = [
 ];
 
 export function Research() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="research"
       className="border-t border-border py-16 md:py-32 lg:py-40"
       aria-labelledby="research-title"
     >
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <motion.div
+        className="grid gap-10 lg:grid-cols-12 lg:gap-8"
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
         <div className="lg:col-span-4">
           <p className="m-0 max-w-xs text-lg leading-relaxed text-muted">
             We move from living signal to biological understanding — with
@@ -42,14 +53,25 @@ export function Research() {
             <span className="block text-muted">the way forward.</span>
           </h2>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mt-24 flex items-center gap-12 max-[1100px]:flex-col max-[1100px]:items-stretch max-[1100px]:gap-12 lg:mt-32 lg:gap-20">
         <ol className="m-0 w-[40%] max-w-md list-none p-0 max-[1100px]:w-full">
           {stages.map((stage, index) => (
-            <li
+            <motion.li
               key={stage.number}
               className="border-t border-border py-6 last:border-b md:py-8"
+              initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+              viewport={{
+                once: true,
+                amount: 0.5,
+              }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.12,
+                ease: "easeOut",
+              }}
             >
               <div className="flex gap-6 md:gap-8">
                 <span className="pt-1 text-xs text-accent">{stage.number}</span>
@@ -71,11 +93,21 @@ export function Research() {
                   aria-hidden="true"
                 />
               )}
-            </li>
+            </motion.li>
           ))}
         </ol>
 
-        <div className="flex flex-1 justify-end max-[1100px]:w-full" aria-hidden="true">
+        <motion.div
+          className="flex flex-1 justify-end max-[1100px]:w-full"
+          aria-hidden="true"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{
+            duration: 0.9,
+            ease: "easeOut",
+          }}
+        >
           <Image
             src="/visuals/research-observe-decode-transform.svg"
             alt=""
@@ -83,7 +115,7 @@ export function Research() {
             height={500}
             className="h-auto w-full max-[1100px]:max-w-2xl"
           />
-        </div>
+        </motion.div>
       </div>
     </section>
   );
