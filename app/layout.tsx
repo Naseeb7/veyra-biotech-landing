@@ -9,10 +9,40 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+// Set NEXT_PUBLIC_SITE_URL to the production origin when it is available.
+// Keeping this unset avoids publishing localhost or an invented canonical URL.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
-  title: "Veyra Biotechnologies",
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  title: {
+    default: "Veyra Biotechnologies",
+    template: "%s | Veyra Biotechnologies",
+  },
   description:
     "Veyra Biotechnologies explores cellular research, precision therapeutics, and biological discovery.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Veyra Biotechnologies",
+    description:
+      "Veyra Biotechnologies explores cellular research, precision therapeutics, and biological discovery.",
+    url: "/",
+    siteName: "Veyra Biotechnologies",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Veyra Biotechnologies",
+    description:
+      "Veyra Biotechnologies explores cellular research, precision therapeutics, and biological discovery.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
