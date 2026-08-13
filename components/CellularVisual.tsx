@@ -1,9 +1,12 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export function CellularVisual() {
+  const reduceMotion = useReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
 
@@ -29,8 +32,27 @@ export function CellularVisual() {
 
   const nucleusX = useTransform(springX, [-1, 1], [-42, 42]);
   const nucleusY = useTransform(springY, [-1, 1], [-28, 28]);
+  const shouldAnimate = finePointer && !reduceMotion;
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updatePointerCapability = () => setFinePointer(mediaQuery.matches);
+
+    updatePointerCapability();
+    mediaQuery.addEventListener("change", updatePointerCapability);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updatePointerCapability);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!shouldAnimate) {
+      pointerX.set(0);
+      pointerY.set(0);
+      return;
+    }
+
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
 
@@ -54,7 +76,7 @@ export function CellularVisual() {
       window.removeEventListener("blur", reset);
       window.removeEventListener("mouseleave", reset);
     };
-  }, [pointerX, pointerY]);
+  }, [pointerX, pointerY, shouldAnimate]);
 
   return (
     <div
@@ -63,29 +85,37 @@ export function CellularVisual() {
     >
       <motion.div
         className="relative h-full w-full"
-        style={{
-          rotateX,
-          rotateY,
-          x: cellX,
-          y: cellY,
-          transformStyle: "preserve-3d",
-        }}
+        style={
+          shouldAnimate
+            ? {
+                rotateX,
+                rotateY,
+                x: cellX,
+                y: cellY,
+                transformStyle: "preserve-3d",
+              }
+            : { transformStyle: "preserve-3d" }
+        }
         animate={{
-          rotateZ: [-1.5, 1.5, -1.5],
-          scale: [1, 1.012, 1],
+          rotateZ: shouldAnimate ? [-1.5, 1.5, -1.5] : 0,
+          scale: shouldAnimate ? [1, 1.012, 1] : 1,
         }}
-        transition={{
-          rotateZ: {
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          },
-          scale: {
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          },
-        }}
+        transition={
+          shouldAnimate
+            ? {
+                rotateZ: {
+                  duration: 14,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+                scale: {
+                  duration: 10,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+              }
+            : undefined
+        }
       >
         <svg
           viewBox="0 0 800 800"
@@ -176,11 +206,15 @@ export function CellularVisual() {
           />
 
           <motion.g
-            style={{
-              x: innerX,
-              y: innerY,
-              transformOrigin: "400px 400px",
-            }}
+            style={
+              shouldAnimate
+                ? {
+                    x: innerX,
+                    y: innerY,
+                    transformOrigin: "400px 400px",
+                  }
+                : { transformOrigin: "400px 400px" }
+            }
           >
             <path
               d="M190 341C238 291 292 278 338 304C366 320 366 353 338 374C300 402 246 397 204 371"
@@ -225,11 +259,15 @@ export function CellularVisual() {
             />
 
             <motion.g
-              style={{
-                x: nucleusX,
-                y: nucleusY,
-                transformOrigin: "400px 400px",
-              }}
+              style={
+                shouldAnimate
+                  ? {
+                      x: nucleusX,
+                      y: nucleusY,
+                      transformOrigin: "400px 400px",
+                    }
+                  : { transformOrigin: "400px 400px" }
+              }
             >
               <path
                 d="M469 246C530 264 563 316 552 378C542 435 505 478 451 492C393 507 332 483 307 434C282 385 299 323 342 283C376 251 424 232 469 246Z"
