@@ -18,6 +18,7 @@ export function AccessibilityControls({
 }: AccessibilityControlsProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const {
     reduceMotion,
     largerText,
@@ -36,12 +37,29 @@ export function AccessibilityControls({
   useEffect(() => {
     if (!open) return;
 
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+
+      if (
+        target instanceof Node &&
+        (triggerRef.current?.contains(target) || panelRef.current?.contains(target))
+      ) {
+        return;
+      }
+
+      close();
+    };
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
 
+    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [close, open]);
 
   const controlClasses =
@@ -62,7 +80,7 @@ export function AccessibilityControls({
           focus,
           mobile
             ? "flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-3.5 text-sm text-muted transition-colors hover:bg-accent/10 hover:text-foreground"
-            : "flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-accent/10 hover:text-foreground",
+            : "flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-background/40 text-accent shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/35 hover:bg-background/55",
         )}
       >
         <span aria-hidden="true" className="text-sm">Aa</span>
@@ -70,6 +88,7 @@ export function AccessibilityControls({
       </button>
 
       <div
+        ref={panelRef}
         id={id}
         role="dialog"
         aria-label="Accessibility settings"

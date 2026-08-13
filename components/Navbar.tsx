@@ -23,6 +23,7 @@ const focus =
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileNavigationRef = useRef<HTMLElement>(null);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -38,10 +39,26 @@ export function Navbar() {
       }
     };
 
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+
+      if (
+        target instanceof Node &&
+        (toggleRef.current?.contains(target) ||
+          mobileNavigationRef.current?.contains(target))
+      ) {
+        return;
+      }
+
+      closeMenu();
+    };
+
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [menuOpen]);
 
@@ -159,6 +176,7 @@ export function Navbar() {
         </button>
 
         <nav
+          ref={mobileNavigationRef}
           id="mobile-navigation"
           aria-label="Primary navigation"
           aria-hidden={!menuOpen}
