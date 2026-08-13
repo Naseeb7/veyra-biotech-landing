@@ -1,11 +1,11 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useReducedMotion } from "framer-motion";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 import { useEffect, useState } from "react";
 
 export function CellularVisual() {
-  const reduceMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPreferences();
   const [finePointer, setFinePointer] = useState(false);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);

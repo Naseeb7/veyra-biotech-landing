@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { A11yPreferencesProvider } from "@/components/A11yPreferences";
 import { Cursor } from "@/components/Cursor";
 import "./globals.css";
 
@@ -18,8 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body>
-        {children}
-        <Cursor />
+        <A11yPreferencesProvider>
+          {children}
+          <Cursor />
+        </A11yPreferencesProvider>
       </body>
     </html>
   );

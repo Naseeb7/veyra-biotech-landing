@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
@@ -31,25 +31,28 @@ const capabilities = [
 export function Capabilities() {
   const sectionRef = useRef<HTMLElement>(null);
   const itemContentRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const reduceMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPreferences();
 
   useEffect(() => {
-    if (reduceMotion) return;
+    const section = sectionRef.current;
+    const itemContents = itemContentRefs.current.filter(
+      (item): item is HTMLDivElement => item !== null,
+    );
+
+    if (!section || itemContents.length !== capabilities.length) {
+      return;
+    }
+
+    if (reduceMotion) {
+      gsap.set(itemContents, { clearProps: "transform" });
+      return;
+    }
 
     const mediaQuery = gsap.matchMedia();
 
     mediaQuery.add(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 768px)",
       () => {
-        const section = sectionRef.current;
-        const itemContents = itemContentRefs.current.filter(
-          (item): item is HTMLDivElement => item !== null,
-        );
-
-        if (!section || itemContents.length !== capabilities.length) {
-          return;
-        }
-
         const context = gsap.context(() => {
           gsap.set(itemContents, {
             yPercent: -100,

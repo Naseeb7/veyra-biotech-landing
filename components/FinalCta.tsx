@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 import { Button } from "@/components/ui/Button";
 
 export function FinalCta() {
-  const reduceMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPreferences();
 
   return (
     <section
@@ -17,6 +18,7 @@ export function FinalCta() {
           <motion.p
             className="m-0 mb-8 text-xs uppercase tracking-[0.2em] text-accent"
             initial={reduceMotion ? false : { opacity: 0 }}
+            animate={reduceMotion ? { opacity: 1 } : undefined}
             whileInView={reduceMotion ? undefined : { opacity: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{
@@ -31,6 +33,7 @@ export function FinalCta() {
             id="final-cta-title"
             className="m-0 max-w-4xl text-5xl font-medium leading-none tracking-tight text-foreground md:text-7xl lg:text-8xl"
             initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{
@@ -45,6 +48,7 @@ export function FinalCta() {
           <motion.p
             className="m-0 mt-10 max-w-xl text-lg leading-relaxed text-muted md:mt-12"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{
@@ -61,6 +65,7 @@ export function FinalCta() {
         <motion.div
           className="lg:flex-1 lg:justify-items-end"
           initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.97 }}
+          animate={reduceMotion ? { opacity: 1, y: 0, scale: 1 } : undefined}
           whileInView={
             reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
           }

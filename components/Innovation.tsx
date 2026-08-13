@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +15,7 @@ const stages = ["Observe", "Decode", "Transform"];
 export function Innovation() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStage, setActiveStage] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPreferences();
 
   useEffect(() => {
     if (reduceMotion) {
@@ -24,7 +25,7 @@ export function Innovation() {
     const mediaQuery = gsap.matchMedia();
 
     mediaQuery.add(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 768px)",
       () => {
         const section = sectionRef.current;
 
@@ -70,6 +71,7 @@ export function Innovation() {
         <motion.div
           className="lg:col-start-5 lg:col-span-8"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{

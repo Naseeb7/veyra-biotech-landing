@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,6 +11,7 @@ export function Impact() {
   const sectionRef = useRef<HTMLElement>(null);
   const firstLineRef = useRef<HTMLSpanElement>(null);
   const secondLineRef = useRef<HTMLSpanElement>(null);
+  const { reduceMotion } = useA11yPreferences();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -18,11 +20,10 @@ export function Impact() {
 
     if (!section || !firstLine || !secondLine) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion) return;
+    if (reduceMotion) {
+      gsap.set([firstLine, secondLine], { clearProps: "clipPath" });
+      return;
+    }
 
     const context = gsap.context(() => {
       gsap.set([firstLine, secondLine], {
@@ -56,7 +57,7 @@ export function Impact() {
     return () => {
       context.revert();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <section

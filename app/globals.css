@@ -19,6 +19,24 @@ html {
   scroll-behavior: smooth;
 }
 
+html[data-a11y-text="large"] {
+  font-size: 110%;
+}
+
+html[data-a11y-contrast="high"] {
+  --color-muted: #d0d3c8;
+  --color-border: rgb(241 240 233 / 34%);
+}
+
+html[data-a11y-contrast="high"] .border-foreground\/15 {
+  border-color: var(--color-border);
+}
+
+html[data-a11y-contrast="high"] .backdrop-blur-xl,
+html[data-a11y-contrast="high"] .backdrop-blur-2xl {
+  background-color: rgb(11 12 11 / 62%);
+}
+
 body {
   min-height: 100%;
   margin: 0;
@@ -35,16 +53,36 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-a11y-motion="full"]) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not([data-a11y-motion="full"]) *,
+  html:not([data-a11y-motion="full"]) *::before,
+  html:not([data-a11y-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+html[data-a11y-motion="reduce"] {
+  scroll-behavior: auto;
+}
+
+html[data-a11y-motion="reduce"] *,
+html[data-a11y-motion="reduce"] *::before,
+html[data-a11y-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Keep the browser preference as the default while allowing an explicit site override. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-a11y-motion="full"] {
+    scroll-behavior: smooth;
   }
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useA11yPreferences } from "@/components/A11yPreferences";
 
 const stages = [
   {
@@ -22,7 +23,7 @@ const stages = [
 ];
 
 export function Research() {
-  const reduceMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPreferences();
 
   return (
     <section
@@ -33,6 +34,7 @@ export function Research() {
       <motion.div
         className="grid gap-10 lg:grid-cols-12 lg:gap-8"
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -62,6 +64,7 @@ export function Research() {
               key={stage.number}
               className="border-t border-border py-6 last:border-b md:py-8"
               initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+              animate={reduceMotion ? { opacity: 1, x: 0 } : undefined}
               whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
               viewport={{
                 once: true,
@@ -101,6 +104,7 @@ export function Research() {
           className="flex flex-1 justify-end max-[1100px]:w-full"
           aria-hidden="true"
           initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={reduceMotion ? { opacity: 1, scale: 1 } : undefined}
           whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{

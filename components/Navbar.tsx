@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { AccessibilityControls } from "@/components/AccessibilityControls";
 
 const navigation = [
   {
@@ -47,10 +48,8 @@ export function Navbar() {
   return (
     <header id="top">
       {/* Desktop navigation */}
-      <nav
-        aria-label="Primary navigation"
-        className="fixed right-6 top-1/2 z-[60] hidden -translate-y-1/2 md:block lg:right-8"
-      >
+      <div className="fixed right-6 top-1/2 z-[60] hidden -translate-y-1/2 md:block lg:right-8">
+        <nav aria-label="Primary navigation">
         <div className="group relative flex flex-col items-center overflow-visible rounded-full border border-foreground/15 bg-background/40 py-2 shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-500 hover:border-accent/35 hover:bg-background/50">
           {/* Brand marker */}
           <a
@@ -65,8 +64,6 @@ export function Navbar() {
               className="absolute right-[7px] top-[7px] h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(168,199,141,0.45)]"
             />
           </a>
-
-          <div className="my-1.5 h-px w-5 bg-accent/15" />
 
           {/* Navigation */}
           <div className="flex flex-col items-center gap-0.5">
@@ -128,7 +125,13 @@ export function Navbar() {
             className="pointer-events-none absolute -right-px top-1/2 h-8 w-px -translate-y-1/2 bg-accent/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         </div>
-      </nav>
+
+        </nav>
+
+        <div className="mt-2 flex justify-center">
+          <AccessibilityControls id="desktop-accessibility-panel" />
+        </div>
+      </div>
 
       {/* Mobile navigation */}
       <div className="fixed right-4 top-4 z-[60] md:hidden">
@@ -215,6 +218,13 @@ export function Navbar() {
               ↗
             </span>
           </a>
+
+          <div className="my-1.5 h-px bg-accent/15" />
+
+          <AccessibilityControls
+            id="mobile-accessibility-panel"
+            mobile
+          />
         </nav>
       </div>
     </header>
