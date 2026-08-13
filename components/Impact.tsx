@@ -1,6 +1,66 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
+
 export function Impact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const firstLineRef = useRef<HTMLSpanElement>(null);
+  const secondLineRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const firstLine = firstLineRef.current;
+    const secondLine = secondLineRef.current;
+
+    if (!section || !firstLine || !secondLine) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) return;
+
+    const context = gsap.context(() => {
+      gsap.set([firstLine, secondLine], {
+        clipPath: "inset(0 100% 0 0)",
+      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 80%",
+            once: true,
+          },
+        })
+        .to(firstLine, {
+          clipPath: "inset(0 0% 0 0)",
+          duration: 1.0,
+          ease: "power3.out",
+        })
+        .to(
+          secondLine,
+          {
+            clipPath: "inset(0 0% 0 0)",
+            duration: 1.0,
+            ease: "power3.out",
+          },
+          "-=0.55",
+        );
+    }, section);
+
+    return () => {
+      context.revert();
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="impact"
       className="border-t border-border py-16 md:py-32"
       aria-labelledby="impact-title"
@@ -17,8 +77,11 @@ export function Impact() {
             id="impact-title"
             className="m-0 max-w-4xl text-5xl font-medium leading-none tracking-tight text-foreground md:text-6xl lg:text-7xl"
           >
-            Understanding life more precisely
-            <span className="block text-muted">
+            <span ref={firstLineRef} className="block">
+              Understanding life more precisely
+            </span>
+
+            <span ref={secondLineRef} className="block text-muted">
               makes better intervention possible.
             </span>
           </h2>
