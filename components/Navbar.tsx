@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   {
@@ -21,13 +21,19 @@ const focus =
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => toggleRef.current?.focus());
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        closeMenu();
       }
     };
 
@@ -39,7 +45,7 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <>
+    <header id="top">
       {/* Desktop navigation */}
       <nav
         aria-label="Primary navigation"
@@ -127,11 +133,12 @@ export function Navbar() {
       {/* Mobile navigation */}
       <div className="fixed right-4 top-4 z-[60] md:hidden">
         <button
+          ref={toggleRef}
           type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
           className={`flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-background/40 text-foreground shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/35 hover:bg-background/55 ${focus}`}
         >
           <span className="relative flex h-4 w-4 items-center justify-center">
@@ -148,8 +155,11 @@ export function Navbar() {
           </span>
         </button>
 
-        <div
+        <nav
           id="mobile-navigation"
+          aria-label="Primary navigation"
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
           className={`absolute right-0 top-14 w-64 origin-top-right rounded-2xl border border-foreground/15 bg-background/40 p-2 shadow-[0_20px_70px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-300 ${
             menuOpen
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
@@ -169,7 +179,7 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               data-cursor="link"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               className={`group flex items-center gap-3 rounded-xl px-3 py-3.5 transition-colors duration-200 hover:bg-accent/10 ${focus}`}
             >
               <Image
@@ -196,7 +206,7 @@ export function Navbar() {
           <a
             href="#research"
             data-cursor="button"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
             className={`group flex items-center justify-between rounded-xl px-3 py-3.5 text-sm text-accent transition-colors duration-200 hover:bg-accent/10 ${focus}`}
           >
             <span>Explore research</span>
@@ -205,8 +215,8 @@ export function Navbar() {
               ↗
             </span>
           </a>
-        </div>
+        </nav>
       </div>
-    </>
+    </header>
   );
 }

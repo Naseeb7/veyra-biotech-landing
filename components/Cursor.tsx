@@ -48,6 +48,12 @@ export function Cursor() {
         return;
       }
 
+      if (target.closest("nav")) {
+        interactiveTargetRef.current = target.closest("nav");
+        setCursorState("default");
+        return;
+      }
+
       const interactiveTarget =
         target.closest<HTMLElement>("[data-cursor]") ?? target.closest("a");
 
@@ -66,7 +72,6 @@ export function Cursor() {
         interactiveTarget.dataset.cursor === "button" ? "button" : "link",
       );
     };
-
     const handlePointerMove = (event: PointerEvent) => {
       cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
 
@@ -106,7 +111,7 @@ export function Cursor() {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-50 flex items-center justify-center rounded-full opacity-0 transition-[width,height,background-color,color,opacity] duration-200 ease-out ${
+      className={`pointer-events-none fixed left-0 top-0 z-100 flex items-center justify-center rounded-full opacity-0 transition-[width,height,background-color,color,opacity] duration-200 ease-out ${
         state === "link"
           ? "h-3 w-3 bg-foreground"
           : state === "button"
