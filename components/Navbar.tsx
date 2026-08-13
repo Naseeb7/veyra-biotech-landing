@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "@/components/ui/Button";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const navigation = [
-  { label: "Research", href: "#research" },
-  { label: "Our approach", href: "#approach" },
+  {
+    label: "Research",
+    href: "#research",
+    icon: "/visuals/nav-research.svg",
+  },
+  {
+    label: "Approach",
+    href: "#approach",
+    icon: "/visuals/nav-approach.svg",
+  },
 ];
 
 const focus =
@@ -14,82 +22,191 @@ const focus =
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="relative z-10">
+    <>
+      {/* Desktop navigation */}
       <nav
-        className="flex min-h-13 items-center justify-between gap-8"
         aria-label="Primary navigation"
+        className="fixed right-6 top-1/2 z-[60] hidden -translate-y-1/2 md:block lg:right-8"
       >
-        <a
-          className={`inline-flex items-baseline gap-2.5 text-foreground no-underline ${focus}`}
-          href="#top"
-          aria-label="Veyra home"
-        >
-          <span className="text-xl font-semibold tracking-tight">Veyra</span>
-          <span className="text-xs font-medium uppercase tracking-widest text-muted max-md:hidden">
-            Biotechnologies
-          </span>
-        </a>
+        <div className="group relative flex flex-col items-center overflow-visible rounded-full border border-foreground/15 bg-background/40 py-2 shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-500 hover:border-accent/35 hover:bg-background/50">
+          {/* Brand marker */}
+          <a
+            href="#top"
+            aria-label="Veyra home"
+            data-cursor="link"
+            className={`relative flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tracking-[-0.04em] text-foreground transition-all duration-300 hover:bg-accent/10 ${focus}`}
+          >
+            V
+            <span
+              aria-hidden="true"
+              className="absolute right-[7px] top-[7px] h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(168,199,141,0.45)]"
+            />
+          </a>
 
-        <div className="ml-auto flex items-center gap-12 max-lg:hidden">
-          {navigation.map((item) => (
-            <a
-              className={`text-xs text-muted no-underline hover:text-foreground ${focus}`}
-              href={item.href}
-              key={item.href}
+          <div className="my-1.5 h-px w-5 bg-accent/15" />
+
+          {/* Navigation */}
+          <div className="flex flex-col items-center gap-0.5">
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                data-cursor="link"
+                aria-label={item.label}
+                className={`group/item relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 hover:bg-accent/10 ${focus}`}
+              >
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={14}
+                  height={14}
+                  aria-hidden="true"
+                  className="opacity-60 transition-opacity duration-300 group-hover/item:opacity-100"
+                />
+
+                {/* Hover label */}
+                <span className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-foreground/15 bg-background/60 px-3 py-1.5 text-[10px] font-medium tracking-wide text-foreground opacity-0 shadow-lg backdrop-blur-xl transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100">
+                  {item.label}
+                </span>
+
+                {/* Hover marker */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-1 h-1 w-1 rounded-full bg-accent opacity-0 transition-opacity duration-300 group-hover/item:opacity-100"
+                />
+              </a>
+            ))}
+          </div>
+
+          <div className="my-1.5 h-px w-5 bg-accent/15" />
+
+          {/* CTA */}
+          <a
+            href="#research"
+            data-cursor="button"
+            aria-label="Explore research"
+            className={`group/cta relative flex h-10 w-10 items-center justify-center rounded-full text-accent transition-all duration-300 hover:bg-accent/10 ${focus}`}
+          >
+            <span
+              aria-hidden="true"
+              className="text-base transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
             >
-              {item.label}
-            </a>
-          ))}
+              ↗
+            </span>
+
+            <span className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-full border border-foreground/15 bg-background/60 px-3 py-1.5 text-[10px] font-medium tracking-wide text-foreground opacity-0 shadow-lg backdrop-blur-xl transition-all duration-300 group-hover/cta:translate-x-0 group-hover/cta:opacity-100">
+              Explore research
+            </span>
+          </a>
+
+          {/* Ambient accent edge */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-px top-1/2 h-8 w-px -translate-y-1/2 bg-accent/40 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
         </div>
+      </nav>
 
-        <Button
-          href="#research"
-          className="min-h-11 px-3 py-2 pl-4 max-lg:hidden"
-          variant="nav"
-        >
-          <span>Explore research</span>
-          <span aria-hidden="true">↗</span>
-        </Button>
-
+      {/* Mobile navigation */}
+      <div className="fixed right-4 top-4 z-[60] md:hidden">
         <button
-          className={`hidden h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-sm border border-border bg-transparent text-foreground max-lg:flex ${focus}`}
           type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
+          className={`flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-background/40 text-foreground shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/35 hover:bg-background/55 ${focus}`}
         >
-          <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
-          <span className="block h-px w-4 bg-current" />
-          <span className="block h-px w-4 bg-current" />
+          <span className="relative flex h-4 w-4 items-center justify-center">
+            <span
+              className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
+                menuOpen ? "rotate-45" : "-translate-y-[3px]"
+              }`}
+            />
+            <span
+              className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
+                menuOpen ? "-rotate-45" : "translate-y-[3px]"
+              }`}
+            />
+          </span>
         </button>
-      </nav>
 
-      <div
-        className={menuOpen ? "hidden flex-col gap-1 py-5 pb-2 max-lg:flex" : "hidden"}
-        id="mobile-navigation"
-      >
-        {navigation.map((item) => (
-          <a
-            className={`flex min-h-13 items-center justify-between border-b border-border py-3 text-muted no-underline hover:text-foreground ${focus}`}
-            href={item.href}
-            key={item.href}
-            onClick={() => setMenuOpen(false)}
-          >
-            <span>{item.label}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-        <Button
-          href="#research"
-          className="mt-3 min-h-13 px-4 py-3"
-          variant="nav"
-          onClick={() => setMenuOpen(false)}
+        <div
+          id="mobile-navigation"
+          className={`absolute right-0 top-14 w-64 origin-top-right rounded-2xl border border-foreground/15 bg-background/40 p-2 shadow-[0_20px_70px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-300 ${
+            menuOpen
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none -translate-y-2 scale-95 opacity-0"
+          }`}
         >
-          Explore our research
-          <span aria-hidden="true">↗</span>
-        </Button>
+          <div className="flex items-center justify-between px-3 py-2">
+            <span className="text-sm font-semibold tracking-[-0.03em] text-foreground">
+              Veyra
+            </span>
+          </div>
+
+          <div className="my-1.5 h-px bg-accent/15" />
+
+          {navigation.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              data-cursor="link"
+              onClick={() => setMenuOpen(false)}
+              className={`group flex items-center gap-3 rounded-xl px-3 py-3.5 transition-colors duration-200 hover:bg-accent/10 ${focus}`}
+            >
+              <Image
+                src={item.icon}
+                alt=""
+                width={14}
+                height={14}
+                aria-hidden="true"
+                className="opacity-70 transition-opacity duration-200 group-hover:opacity-100"
+              />
+
+              <span className="text-sm text-muted transition-colors group-hover:text-foreground">
+                {item.label}
+              </span>
+
+              <span className="ml-auto text-xs text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
+                →
+              </span>
+            </a>
+          ))}
+
+          <div className="my-1.5 h-px bg-accent/15" />
+
+          <a
+            href="#research"
+            data-cursor="button"
+            onClick={() => setMenuOpen(false)}
+            className={`group flex items-center justify-between rounded-xl px-3 py-3.5 text-sm text-accent transition-colors duration-200 hover:bg-accent/10 ${focus}`}
+          >
+            <span>Explore research</span>
+
+            <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+              ↗
+            </span>
+          </a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
