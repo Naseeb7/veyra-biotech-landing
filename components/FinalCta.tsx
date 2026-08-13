@@ -1,6 +1,11 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 
 export function FinalCta() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="final-cta"
@@ -9,24 +14,63 @@ export function FinalCta() {
     >
       <div className="flex flex-col gap-16 lg:flex-row lg:items-center lg:gap-20">
         <div className="lg:w-3/5">
-          <p className="m-0 mb-8 text-xs uppercase tracking-[0.2em] text-accent">
+          <motion.p
+            className="m-0 mb-8 text-xs uppercase tracking-[0.2em] text-accent"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+            }}
+          >
             Look deeper
-          </p>
+          </motion.p>
 
-          <h2
+          <motion.h2
             id="final-cta-title"
             className="m-0 max-w-4xl text-5xl font-medium leading-none tracking-tight text-foreground md:text-7xl lg:text-8xl"
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.08,
+              ease: "easeOut",
+            }}
           >
             The next breakthrough starts at the smallest scale.
-          </h2>
+          </motion.h2>
 
-          <p className="m-0 mt-10 max-w-xl text-lg leading-relaxed text-muted md:mt-12">
+          <motion.p
+            className="m-0 mt-10 max-w-xl text-lg leading-relaxed text-muted md:mt-12"
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.18,
+              ease: "easeOut",
+            }}
+          >
             See living systems more precisely, and move biological discovery
             forward with greater intention.
-          </p>
+          </motion.p>
         </div>
 
-        <div className="lg:flex-1 lg:justify-items-end">
+        <motion.div
+          className="lg:flex-1 lg:justify-items-end"
+          initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.97 }}
+          whileInView={
+            reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }
+          }
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: 0.9,
+            delay: 0.28,
+            ease: "easeOut",
+          }}
+        >
           <Button
             href="#research"
             variant="primary"
@@ -43,7 +87,7 @@ export function FinalCta() {
           >
             <span className="text-xl md:text-2xl">Explore our research</span>
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
