@@ -27,21 +27,34 @@ type ButtonElementProps = ButtonBaseProps &
   };
 
 export function Button(props: ButtonLinkProps | ButtonElementProps) {
-  const { children, className, icon, size = "default", variant, ...elementProps } =
-    props;
+  const {
+    children,
+    className,
+    icon,
+    size = "default",
+    variant,
+    ...elementProps
+  } = props;
+
   const sharedClasses =
     "inline-flex items-center justify-between whitespace-nowrap rounded-sm border text-xs no-underline transition duration-200 ease-out focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
+
   const variantClasses =
     variant === "primary"
-      ? "min-h-12 gap-8 border-transparent bg-accent px-4 py-3 text-background hover:-translate-y-0.5 hover:bg-foreground"
+      ? "min-h-12 gap-8 border-transparent bg-accent px-4 py-3 text-background"
       : variant === "secondary"
         ? "min-h-12 gap-8 border-border px-4 py-3 text-muted hover:border-muted hover:text-foreground"
         : "gap-4 border-border text-foreground hover:border-accent hover:text-accent";
+
   const sizeClasses =
     size === "large"
       ? "min-h-48 w-full p-8 text-lg md:min-h-64 md:p-10 md:text-xl lg:min-h-72 lg:p-12 lg:text-2xl"
       : "";
+
   const classes = cn(sharedClasses, variantClasses, sizeClasses, className);
+
+  const cursorType = variant === "primary" ? "button" : "link";
+
   const content = (
     <>
       {children}
@@ -52,9 +65,13 @@ export function Button(props: ButtonLinkProps | ButtonElementProps) {
   if ("href" in props) {
     return (
       <a
-        {...(elementProps as Omit<ButtonLinkProps, keyof ButtonBaseProps | "href">)}
+        {...(elementProps as Omit<
+          ButtonLinkProps,
+          keyof ButtonBaseProps | "href"
+        >)}
         href={props.href}
         className={classes}
+        data-cursor={cursorType}
       >
         {content}
       </a>
@@ -66,6 +83,7 @@ export function Button(props: ButtonLinkProps | ButtonElementProps) {
       {...(elementProps as Omit<ButtonElementProps, keyof ButtonBaseProps>)}
       type={props.type ?? "button"}
       className={classes}
+      data-cursor={cursorType}
     >
       {content}
     </button>
