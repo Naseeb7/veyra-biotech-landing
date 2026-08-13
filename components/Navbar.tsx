@@ -75,10 +75,12 @@ export function Navbar() {
             data-cursor="link"
             className={`relative flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tracking-[-0.04em] text-foreground transition-all duration-300 hover:bg-accent/10 ${focus}`}
           >
-            V
-            <span
+            <Image
+              src="/brand-assets/v-mark.svg"
+              alt=""
+              width={18}
+              height={18}
               aria-hidden="true"
-              className="absolute right-[7px] top-[7px] h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(168,199,141,0.45)]"
             />
           </a>
 

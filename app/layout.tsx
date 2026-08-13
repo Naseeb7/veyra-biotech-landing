@@ -32,12 +32,14 @@ export const metadata: Metadata = {
     siteName: "Veyra Biotechnologies",
     locale: "en_US",
     type: "website",
+    ...(siteUrl ? { images: ["/brand-assets/og-image.png"] } : {}),
   },
   twitter: {
     card: "summary",
     title: "Veyra Biotechnologies",
     description:
       "Veyra Biotechnologies explores cellular research, precision therapeutics, and biological discovery.",
+    ...(siteUrl ? { images: ["/brand-assets/og-image.png"] } : {}),
   },
   robots: {
     index: true,
