@@ -2,7 +2,35 @@
 
 > A research-driven biotech landing page built around precision, biological systems, and the idea that meaningful discovery begins at the smallest scale.
 
-Veyra is a single-page marketing experience designed to feel more like a scientific editorial piece than a conventional SaaS landing page. The implementation combines restrained typography, biological visual language, scroll choreography, and subtle interaction to create a deliberate reading experience without sacrificing accessibility or performance.
+**Live Demo:** https://veyra-biotech-landing.vercel.app/
+
+**Repository:** https://github.com/Naseeb7/veyra-biotech-landing/
+
+Veyra is a single-page marketing experience designed to feel more like a scientific editorial piece than a conventional SaaS landing page. The implementation combines restrained typography, biological visual language, scroll choreography, and subtle interaction to create a deliberate reading experience without sacrificing accessibility, responsiveness, or performance.
+
+---
+
+## Assignment
+
+This project was built as a response to a creative frontend development assignment focused on producing a premium, animation-driven biotechnology landing page.
+
+The implementation addresses the requested areas:
+
+- Hero section with strong positioning, CTA, and biotech visual
+- About / Innovation narrative
+- Technology / Research content
+- Capabilities / Services presentation
+- Statistics / Impact section
+- Final CTA
+- Smooth scrolling and micro-interactions
+- Scroll-based animation and transitions
+- Interactive scientific / biotech visual elements
+- Responsive desktop, tablet, and mobile layouts
+- Accessibility-conscious interaction design
+- Performance and asset optimization
+- Reusable component architecture
+
+The visual direction is original and uses the supplied references only as inspiration.
 
 ---
 
@@ -23,7 +51,7 @@ The interactions are intentionally restrained. Motion is used to guide attention
 
 ## Interaction System
 
-### Custom cursor
+### Custom Cursor
 
 The site uses a lightweight custom cursor on fine-pointer devices.
 
@@ -37,11 +65,11 @@ The cursor updates its position directly through DOM transforms rather than Reac
 
 It automatically falls back to the native cursor for:
 
-- Touch/coarse-pointer devices
+- Touch / coarse-pointer devices
 - Devices without hover capability
 - Reduced-motion users
 
-### Floating navigation
+### Floating Navigation
 
 Desktop navigation is presented as a compact floating glass rail rather than a conventional horizontal header.
 
@@ -51,11 +79,11 @@ It includes:
 - Research navigation
 - Approach navigation
 - Research CTA
-- Separate accessibility control
+- Accessibility control
 
 On mobile, the same navigation becomes a compact expandable panel with keyboard and focus handling.
 
-### Scroll choreography
+### Scroll Choreography
 
 The page uses two complementary animation systems:
 
@@ -72,7 +100,7 @@ The important constraint is that the final layout is unchanged. Animation reveal
 
 Accessibility is treated as part of the interaction system rather than a separate overlay.
 
-### Built-in support
+### Built-in Support
 
 - Semantic HTML landmarks
 - Structured heading hierarchy
@@ -84,8 +112,9 @@ Accessibility is treated as part of the interaction system rather than a separat
 - Focus restoration after mobile-menu dismissal
 - Proper accessible names for controls
 - Decorative artwork excluded from assistive technology where appropriate
+- Responsive touch targets
 
-### User controls
+### User Controls
 
 The floating accessibility control provides:
 
@@ -112,25 +141,31 @@ Key decisions include:
 - Keeping client boundaries limited to interactive components
 - Avoiding React state updates for high-frequency cursor movement
 - Cleaning up pointer listeners and animation instances
-- Disabling ambient/pointer animation on unsuitable devices
+- Disabling ambient and pointer animation on unsuitable devices
 - Respecting `prefers-reduced-motion`
 - Keeping inline SVG artwork lightweight
 - Providing explicit image dimensions where appropriate
 - Avoiding unnecessary third-party dependencies
+- Limiting JavaScript execution to functionality that requires client-side behavior
 
-The production implementation was tested with Lighthouse. The measured mobile run produced:
+### Performance Validation
 
-| Metric | Result |
-|---|---:|
-| First Contentful Paint | **1.2 s** |
-| Largest Contentful Paint | **1.7 s** |
-| Total Blocking Time | **160 ms** |
-| Cumulative Layout Shift | **0** |
-| Speed Index | **2.4 s** |
+The production deployment was tested with PageSpeed Insights and Lighthouse across mobile and desktop configurations.
 
-Desktop Lighthouse testing reached **100 across Performance, Accessibility, Best Practices, and SEO**. Mobile testing reached **100 for Accessibility, Best Practices, and SEO**, with Performance varying by Lighthouse run.
+The audits were used to validate:
 
-These numbers are included as development-time measurements rather than guarantees of production performance across every device or network.
+- Core performance behavior
+- Accessibility
+- Best practices
+- SEO fundamentals
+- Responsive behavior
+- Layout stability
+- Image handling
+- JavaScript execution
+- Network payloads
+- Mobile usability
+
+Performance measurements can vary with device emulation, network conditions, browser version, and test run.
 
 ---
 
@@ -208,8 +243,6 @@ npm install
 npm run dev
 ```
 
-The development server will start on the default Next.js development port.
-
 ### Production
 
 ```bash
@@ -232,7 +265,7 @@ git diff --check
 The production URL is configured through:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://your-production-domain.com
+NEXT_PUBLIC_SITE_URL=https://veyra-biotech-landing.vercel.app
 ```
 
 This value is used by the SEO layer for:
@@ -242,7 +275,7 @@ This value is used by the SEO layer for:
 - `robots.txt`
 - `sitemap.xml`
 
-The placeholder above must be replaced with the actual production domain before deployment.
+For local or alternate deployments, update the value to the corresponding production domain.
 
 ---
 
@@ -255,7 +288,7 @@ The project includes a production-oriented metadata setup using the Next.js App 
 - Canonical URL
 - `index, follow` robots directives
 - Open Graph metadata
-- Twitter/X metadata
+- Twitter / X metadata
 - `robots.txt`
 - `sitemap.xml`
 - App Router favicon
@@ -271,60 +304,40 @@ The site intentionally does not include fabricated organization details or struc
 
 ---
 
-## Brand Assets
-
-Brand assets are kept separate from application icons:
-
-```text
-app/
-├── icon.png
-└── apple-icon.png
-
-public/
-└── brand-assets/
-    ├── v-mark.svg
-    └── og-image.png
-```
-
-- `app/icon.png` — browser/app icon
-- `app/apple-icon.png` — Apple touch icon
-- `public/brand-assets/v-mark.svg` — navigation brand mark
-- `public/brand-assets/og-image.png` — social sharing preview
-
-The Veyra mark is kept as SVG for crisp rendering at the small size used by the floating navigation.
-
----
-
 ## Design Principles
 
-The implementation follows a few deliberate constraints:
-
-### Motion should reveal, not rearrange
+### Motion Should Reveal, Not Rearrange
 
 Animated elements resolve into the same layout that exists without animation. Scroll interactions reveal content rather than permanently changing its structure.
 
-### The interface should stay quiet
+### The Interface Should Stay Quiet
 
 Navigation, cursor states, borders, and accent colors provide feedback without competing with the main typography and scientific visuals.
 
-### Accessibility should not feel bolted on
+### Accessibility Should Not Feel Bolted On
 
 Accessibility controls use the same visual language as the rest of the interface and modify the underlying interaction systems rather than adding an external accessibility overlay.
 
-### Client-side JavaScript should have a reason to exist
+### Client-Side JavaScript Should Have a Reason to Exist
 
 Interactive behavior is kept inside focused client components. Static content remains compatible with the server-rendered App Router architecture.
+
+### Visual Identity Should Be Original
+
+The reference websites informed the general exploration of biotech, editorial, and motion-driven design, but the Veyra visual system, layout, content structure, animation behavior, and interaction patterns were developed independently.
 
 ---
 
 ## Deployment
 
-The project can be deployed as a standard Next.js application.
+The current production deployment is:
 
-Before production deployment, configure:
+**https://veyra-biotech-landing.vercel.app/**
+
+For a Vercel deployment, configure:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://your-production-domain.com
+NEXT_PUBLIC_SITE_URL=https://veyra-biotech-landing.vercel.app
 ```
 
 Then:
@@ -333,11 +346,3 @@ Then:
 npm run build
 npm run start
 ```
-
-For a Vercel deployment, the same environment variable should be configured in the project's deployment environment.
-
----
-
-## License
-
-No license has been specified for this project.
